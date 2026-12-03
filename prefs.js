@@ -5,7 +5,7 @@ panel.innerHTML=`<button class="close" aria-label="Cerrar ajustes">×</button><h
 <label>Modo oscuro<input type="checkbox" id="night"></label>
 <label>Texto grande<input type="checkbox" id="large"></label>
 <label>Reducir animaciones<input type="checkbox" id="calm"></label>
-<label class="theme-row">Ambiente<select id="theme"><option value="auto">Según la fecha</option><option value="nieve">Navidad</option><option value="fuegos">Año Nuevo</option><option value="corazones">San Valentín</option><option value="hojas">Día de la Tierra</option><option value="confeti">Día de la Amistad</option><option value="pétalos">Primavera</option><option value="murciélagos">Halloween</option><option value="rosa">Edición rosa</option><option value="off">Sin efectos</option></select></label>
+<label class="theme-row">Ambiente<select id="theme"><option value="auto">Según la fecha</option><option value="nieve">Navidad</option><option value="fuegos">Año Nuevo</option><option value="corazones">San Valentín</option><option value="hojas">Día de la Tierra</option><option value="confeti">Día de la Amistad</option><option value="pétalos">Primavera</option><option value="murciélagos">Halloween</option><option value="teto">Teto</option><option value="off">Sin efectos</option></select></label>
 <button class="listen">Escuchar música</button>
 `;
 document.body.append(panel);
@@ -15,7 +15,7 @@ audio.loop=true;audio.preload='metadata';audio.volume=1;audio.playbackRate=1.5;
 gear.onclick=()=>panel.showModal();find('.close').onclick=()=>panel.close();panel.onclick=e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}};
 
 let source='',waiting=false;
-const theme=find('#theme');theme.value=get('theme','auto');theme.onchange=()=>{set('theme',theme.value);dispatchEvent(new Event('nido-theme-change'))};
+const theme=find('#theme');let savedTheme=get('theme','auto');if(savedTheme==='rosa'){savedTheme='teto';set('theme','teto')}theme.value=savedTheme;theme.onchange=()=>{set('theme',theme.value);dispatchEvent(new Event('nido-theme-change'))};
 const today=()=>{const d=new Date();return d.getMonth()===11&&d.getDate()===28};
 function update(){let playing=!audio.paused;button.textContent=playing?'Pausar música':'Escuchar música';gear.classList.toggle('playing',playing)}
 audio.onplaying=audio.onpause=update;

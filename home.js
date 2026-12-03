@@ -8,4 +8,4 @@ $('.heading h2').textContent=val?'Resultados':expanded?'Personajes':'Más popula
 allButton.hidden=!!val;allButton.textContent=expanded?'Ver los 2 más populares ↑':'Ver los 3 personajes ↓';$('.heading span').textContent=String(n).padStart(2,'0')+(n===1?' PERSONAJE':' PERSONAJES');$('#empty').hidden=n>0;$('.hint').hidden=!!val}
 document.querySelector('nav a[href="#personajes"]').onclick=()=>{expanded=true;q.value='';search()};
 if(location.hash==='#personajes')expanded=true;
-onpageshow=()=>{sort();search()};q.oninput=search;$('form').onsubmit=e=>{e.preventDefault();if(!q.value.trim())$('#personajes').scrollIntoView();else if(cards.some(a=>!a.hidden))cards.find(a=>!a.hidden).click();else $('#empty').scrollIntoView()};$('#empty button').onclick=()=>{expanded=true;q.value='';search();q.focus()};
+onpageshow=()=>{sort();search()};q.oninput=search;$('form').onsubmit=e=>{e.preventDefault();if(!q.value.trim())$('#personajes').scrollIntoView();else if(cards.some(a=>!a.hidden))location.assign(cards.find(a=>!a.hidden).getAttribute('href'));else $('#empty').scrollIntoView()};$('#empty button').onclick=()=>{expanded=true;q.value='';search();q.focus()};
