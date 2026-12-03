@@ -56,6 +56,12 @@ function addCharacterLikes({projectUrl, publicKey}) {
     .character-likes button:focus-visible {outline:2px solid #ff7da1;outline-offset:3px}
     .character-likes button:disabled {cursor:wait}
     .character-likes span[role="status"] {font-size:.85rem;color:var(--ambient-ink,#17191f)}
+    .character-likes button {position:relative}
+    .character-likes button.like-pop {animation:nido-like-pop 550ms cubic-bezier(.2,.75,.35,1)}
+    .character-likes button.like-pop::after {content:'';position:absolute;inset:0;border:2px solid #ec5e88;border-radius:inherit;pointer-events:none;animation:nido-like-wave 550ms ease-out both}
+    @keyframes nido-like-pop {0%,100%{transform:scale(1)}35%{transform:scale(1.17) rotate(-4deg)}70%{transform:scale(.97) rotate(2deg)}}
+    @keyframes nido-like-wave {from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.55)}}
+    @media(prefers-reduced-motion:reduce){.character-likes button.like-pop,.character-likes button.like-pop::after{animation:none}}
     .character-likes strong {font-size:1.22rem;font-variant-numeric:tabular-nums}
   `;
   document.head.append(skin);
@@ -66,6 +72,24 @@ function addCharacterLikes({projectUrl, publicKey}) {
     localStorage.setItem('nido-like-visitor', visitor);
   } catch {
     visitor = crypto.randomUUID();
+  }
+
+  let audioContext;
+  function playLikeSound() {
+    if (audioContext?.state !== 'running') return;
+    [660, 880, 1175].forEach((frequency, index) => {
+      const start = audioContext.currentTime + index * .055;
+      const tone = audioContext.createOscillator();
+      const volume = audioContext.createGain();
+      tone.type = 'sine';
+      tone.frequency.value = frequency;
+      volume.gain.setValueAtTime(.001, start);
+      volume.gain.exponentialRampToValueAtTime(.10, start + .015);
+      volume.gain.exponentialRampToValueAtTime(.001, start + .14);
+      tone.connect(volume).connect(audioContext.destination);
+      tone.start(start);
+      tone.stop(start + .15);
+    });
   }
 
   let liked = false;
@@ -87,6 +111,12 @@ function addCharacterLikes({projectUrl, publicKey}) {
       const count = document.createElement('strong');
       count.textContent = new Intl.NumberFormat('es-PY').format(result.count);
       status.replaceChildren(count, ' Me gusta');
+      if (next === true && liked) {
+        button.classList.remove('like-pop');
+        void button.offsetWidth;
+        button.classList.add('like-pop');
+        try { playLikeSound(); } catch {}
+      }
     } catch {
       status.textContent = 'No se pudieron cargar los votos.';
       loaded = false;
@@ -95,7 +125,16 @@ function addCharacterLikes({projectUrl, publicKey}) {
       button.disabled = false;
     }
   }
-  button.addEventListener('click', () => sync(loaded ? !liked : null));
+  button.addEventListener('click', () => {
+    if (loaded && !liked) {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioContext ||= new AudioContext();
+        audioContext.resume().catch(() => {});
+      } catch {}
+    }
+    sync(loaded ? !liked : null);
+  });
   sync(null);
 }
 
