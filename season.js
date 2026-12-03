@@ -11,10 +11,21 @@ if(typeof document!=='undefined'){
   const rand=Math.random,particles=Array.from({length:88},()=>({x:rand(),y:rand(),s:.4+rand()*.9,k:rand(),phase:rand()*7,spin:rand()*6}));
   function resize(){const r=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*r;canvas.height=h*r;c.setTransform(r,0,0,r,0,0)}
   addEventListener('resize',resize,{passive:true});resize();
-  const tetoImages=['plush-front-cut.png','plush-side-cut.png'].map(src=>{
+  const sound=new Audio('teto-sound.mp3');
+  sound.preload='none';
+  const plushies=Array.from({length:6},(_,index)=>{
+    const button=document.createElement('button');
+    button.className='teto-particle';
+    button.type='button';
+    button.hidden=true;
+    button.setAttribute('aria-label','Reproducir sonido de Teto');
     const image=new Image();
-    image.src=src;
-    return image;
+    image.alt='';
+    image.src=index%2?'plush-side-cut.png':'plush-front-cut.png';
+    button.append(image);
+    button.onclick=()=>{sound.currentTime=0;sound.play().catch(()=>{})};
+    document.body.append(button);
+    return button;
   });
   function draw(ms){
    const t=ms/1000,step=Math.min((ms-last)/1000,.04);last=ms;c.clearRect(0,0,w,h);
@@ -22,19 +33,15 @@ if(typeof document!=='undefined'){
     for(let i=0;i<6;i++){const f=(t*.32+i*.173)%1,px=w*(.1+((i*37)%80)/100),py=h*(.13+((i*19)%39)/100);c.save();c.translate(px,py);c.globalAlpha=Math.pow(1-f,1.5);c.strokeStyle=['#e5be69','#fff2cc','#e5525e','#f3d998'][i%4];c.lineWidth=1.6;c.shadowColor=c.strokeStyle;c.shadowBlur=13;for(let j=0;j<40;j++){const a=j*Math.PI/20,r=h*(.09+.052*(j%3))*Math.sqrt(f),fall=f*f*32;c.beginPath();c.moveTo(Math.cos(a)*r*.7,Math.sin(a)*r*.7+fall);c.lineTo(Math.cos(a)*r,Math.sin(a)*r+fall);c.stroke()}c.restore()}
    }else if(mode==='teto'){
     const count=w<680?3:6;
-    for(let i=0;i<count;i++){
-      const image=tetoImages[i%2];
-      if(!image.naturalWidth)continue;
-      const size=(w<680?43:64)+i%3*11;
-      const y=(t*(18+i*3)+i*(h+size)/count)%(h+size*2)-size;
-      const x=(i+.5)*w/count+Math.sin(t*.8+i)*15;
-      c.save();
-      c.globalAlpha=.58;
-      c.translate(x,y);
-      c.rotate(Math.sin(t+i)*.23);
-      c.drawImage(image,-size/2,-size/2,size,size*image.naturalHeight/image.naturalWidth);
-      c.restore();
-    }
+    plushies.forEach((button,i)=>{
+      button.hidden=i>=count;
+      if(button.hidden)return;
+      const size=(w<680?46:58)+i%3*8;
+      const y=(t*(90+i*13)+i*(h+size)/count)%(h+size*2)-size;
+      const x=(i+.5)*w/count+Math.sin(t*1.4+i)*12;
+      button.style.width=size+'px';
+      button.style.transform=`translate3d(${x-size/2}px,${y}px,0) rotate(${Math.sin(t+i)*.23}rad)`;
+    });
    }else{
     for(let i=0;i<particles.length;i++){
      const p=particles[i],x=p.x*w+Math.sin(t*.45+p.phase)*17,y=(p.y*(h+64)+t*(12+20*p.s))%(h+64)-32;c.save();c.translate(x,y);c.globalAlpha=.3+.5*p.k;c.rotate(Math.sin(t*.7+p.phase)*.55);
@@ -48,7 +55,7 @@ if(typeof document!=='undefined'){
    }
    if(!motion.matches&&!document.hidden&&!document.body.classList.contains('calm'))frame=requestAnimationFrame(draw)
   }
-  function refresh(){cancelAnimationFrame(frame);last=0;let selected='auto';try{selected=localStorage.getItem('nido-theme')||'auto'}catch{}if(selected==='rosa')selected='teto';mode=selected==='auto'?season(new Date()):selected==='off'?'':selected;document.body.dataset.ambient=mode;c.clearRect(0,0,w,h);if(mode&&!document.hidden&&!motion.matches&&!document.body.classList.contains('calm'))frame=requestAnimationFrame(draw)}
+  function refresh(){cancelAnimationFrame(frame);last=0;let selected='auto';try{selected=localStorage.getItem('nido-theme')||'auto'}catch{}if(selected==='rosa')selected='teto';const holiday=season(new Date());mode=holiday||(selected==='auto'||selected==='off'?'':selected);const picker=document.querySelector('#theme');if(picker){picker.disabled=Boolean(holiday);picker.value=holiday||selected;picker.title=holiday?'Ambiente fijado por la fecha':''}plushies.forEach(button=>{button.hidden=true});document.body.dataset.ambient=mode;c.clearRect(0,0,w,h);if(mode&&!document.hidden&&!motion.matches&&!document.body.classList.contains('calm'))frame=requestAnimationFrame(draw)}
   addEventListener('nido-theme-change',refresh);new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['class']});refresh();motion.addEventListener?.('change',refresh);document.addEventListener('visibilitychange',refresh);setInterval(refresh,60000)
  }
 }

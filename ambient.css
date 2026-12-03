@@ -42,3 +42,9 @@ body[data-ambient="teto"] .tabs{border-top:3px solid #c72e53}
 #settings .listen:disabled{opacity:.72;cursor:wait}
 @media(prefers-reduced-motion:reduce){.teto-entrance{display:none}}
 body.calm .teto-entrance{display:none}
+
+.teto-particle{position:fixed;top:0;left:0;z-index:30;display:block;border:0;padding:0;background:transparent;cursor:pointer;filter:drop-shadow(0 3px 6px #36132866)}
+.teto-particle[hidden]{display:none}
+.teto-particle img{display:block;width:100%;height:auto;pointer-events:none}
+.teto-particle:focus-visible{outline:2px solid #cf315c}
+#settings select:disabled{opacity:.75}

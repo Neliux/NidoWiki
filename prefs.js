@@ -30,7 +30,7 @@ function startPauseCountdown(){
   function tick(){
     if(index===pauseCountdown.length){countdownActive=false;button.disabled=false;update();return}
     button.textContent='Pausar música en '+pauseCountdown[index];
-    const delay=index<5?1000:500;
+    const delay=index<5?1000:200;
     index++;
     pauseTimer=setTimeout(tick,delay);
   }
