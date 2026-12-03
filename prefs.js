@@ -22,7 +22,7 @@ function update(){if(countdownActive)return;let playing=!audio.paused;button.tex
 audio.onplaying=audio.onpause=update;
 function stop(){clearTimeout(pauseTimer);countdownActive=false;button.disabled=false;waiting=false;audio.pause();source='';try{sessionStorage.setItem('nido-paused','1');sessionStorage.removeItem('track')}catch{}update()}
 async function play(kind){waiting=false;source=kind;audio.volume=1;audio.playbackRate=1.5;try{await audio.play();try{sessionStorage.removeItem('nido-paused')}catch{}update()}catch(e){if(e.name==='NotAllowedError'){waiting=true}}}
-const pauseCountdown=['5','4','3','2','1','0,5','0,4','0,3','0,2','0,1','0,05','0,04','0,03','0,02','0,01'];
+const pauseCountdown=['7','6','5','4','3','2','1','0,5','0,4','0,3','0,2','0,1','0,05','0,04','0,03','0,02','0,01'];
 function startPauseCountdown(){
   countdownActive=true;
   button.disabled=true;
@@ -30,7 +30,7 @@ function startPauseCountdown(){
   function tick(){
     if(index===pauseCountdown.length){countdownActive=false;button.disabled=false;update();return}
     button.textContent='Pausar música en '+pauseCountdown[index];
-    const delay=index<5?1000:200;
+    const delay=index<6?1000:index===6?500:50;
     index++;
     pauseTimer=setTimeout(tick,delay);
   }

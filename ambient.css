@@ -48,3 +48,5 @@ body.calm .teto-entrance{display:none}
 .teto-particle img{display:block;width:100%;height:auto;pointer-events:none}
 .teto-particle:focus-visible{outline:2px solid #cf315c}
 #settings select:disabled{opacity:.75}
+
+.teto-particle{will-change:transform}

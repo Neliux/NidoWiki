@@ -27,20 +27,25 @@ if(typeof document!=='undefined'){
     document.body.append(button);
     return button;
   });
+  let fallTime=0;
+  const plushY=plushies.map((_,i)=>i*innerHeight/6);
   function draw(ms){
    const t=ms/1000,step=Math.min((ms-last)/1000,.04);last=ms;c.clearRect(0,0,w,h);
    if(mode==='fuegos'){
     for(let i=0;i<6;i++){const f=(t*.32+i*.173)%1,px=w*(.1+((i*37)%80)/100),py=h*(.13+((i*19)%39)/100);c.save();c.translate(px,py);c.globalAlpha=Math.pow(1-f,1.5);c.strokeStyle=['#e5be69','#fff2cc','#e5525e','#f3d998'][i%4];c.lineWidth=1.6;c.shadowColor=c.strokeStyle;c.shadowBlur=13;for(let j=0;j<40;j++){const a=j*Math.PI/20,r=h*(.09+.052*(j%3))*Math.sqrt(f),fall=f*f*32;c.beginPath();c.moveTo(Math.cos(a)*r*.7,Math.sin(a)*r*.7+fall);c.lineTo(Math.cos(a)*r,Math.sin(a)*r+fall);c.stroke()}c.restore()}
    }else if(mode==='teto'){
     const count=w<680?3:6;
+    fallTime+=step;
     plushies.forEach((button,i)=>{
       button.hidden=i>=count;
       if(button.hidden)return;
       const size=(w<680?46:58)+i%3*8;
-      const y=(t*(90+i*13)+i*(h+size)/count)%(h+size*2)-size;
-      const x=(i+.5)*w/count+Math.sin(t*1.4+i)*12;
+      plushY[i]+=step*(90+i*13);
+      if(plushY[i]>screen.height+size)plushY[i]=-size*2;
+      const y=plushY[i];
+      const x=(i+.5)*w/count+Math.sin(fallTime*1.4+i)*12;
       button.style.width=size+'px';
-      button.style.transform=`translate3d(${x-size/2}px,${y}px,0) rotate(${Math.sin(t+i)*.23}rad)`;
+      button.style.transform=`translate3d(${x-size/2}px,${y}px,0) rotate(${Math.sin(fallTime+i)*.23}rad)`;
     });
    }else{
     for(let i=0;i<particles.length;i++){
