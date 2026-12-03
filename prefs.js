@@ -28,8 +28,8 @@ function startPauseCountdown(){
   button.disabled=true;
   let index=0;
   function tick(){
-    if(index===pauseCountdown.length){stop();return}
-    button.textContent='Pausando en '+pauseCountdown[index];
+    if(index===pauseCountdown.length){countdownActive=false;button.disabled=false;update();return}
+    button.textContent='Pausar música en '+pauseCountdown[index];
     const delay=index<5?1000:500;
     index++;
     pauseTimer=setTimeout(tick,delay);
@@ -38,8 +38,9 @@ function startPauseCountdown(){
 }
 button.onclick=()=>{
   if(countdownActive)return;
-  if(!audio.paused)startPauseCountdown();
-  else{audio.currentTime=0;play('manual')}
+  if(!audio.paused){stop();return}
+  audio.currentTime=0;
+  play('manual').then(()=>{if(!audio.paused)startPauseCountdown()});
 };
 for(const box of panel.querySelectorAll('[type=checkbox]')){box.checked=get(box.id,'0')==='1';document.body.classList.toggle(box.id,box.checked);box.onchange=()=>{set(box.id,+box.checked);document.body.classList.toggle(box.id,box.checked)}}
 function resume(){let saved,paused=false;try{saved=JSON.parse(sessionStorage.getItem('track'));sessionStorage.removeItem('track');paused=sessionStorage.getItem('nido-paused')==='1'}catch{}
