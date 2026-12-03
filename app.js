@@ -42,12 +42,23 @@ function addCharacterLikes({projectUrl, publicKey}) {
   holder.className = 'character-likes';
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = 'Me gusta';
+  button.textContent = '♡ Me gusta';
   button.setAttribute('aria-pressed', 'false');
   const status = document.createElement('span');
   status.setAttribute('role', 'status');
   holder.append(button, status);
-  aside.append(holder);
+  aside.querySelector('h3').after(holder);
+  const skin = document.createElement('style');
+  skin.textContent = `
+    .character-likes {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:14px 16px;border-bottom:1px solid #ad667766;background:color-mix(in srgb,#ad2549 10%,var(--ambient-paper,#fff))}
+    .character-likes button {min-height:44px;padding:8px 13px;border:1px solid #ab2046;border-radius:9px;background:#ab2046;color:#fff;font-weight:700}
+    .character-likes button[aria-pressed="true"] {background:#fce4ec;color:#861838}
+    .character-likes button:focus-visible {outline:2px solid #ff7da1;outline-offset:3px}
+    .character-likes button:disabled {cursor:wait}
+    .character-likes span[role="status"] {font-size:.85rem;color:var(--ambient-ink,#17191f)}
+    .character-likes strong {font-size:1.22rem;font-variant-numeric:tabular-nums}
+  `;
+  document.head.append(skin);
 
   let visitor;
   try {
@@ -61,7 +72,7 @@ function addCharacterLikes({projectUrl, publicKey}) {
   let loaded = false;
   async function sync(next) {
     button.disabled = true;
-    status.textContent = 'Cargando…';
+    if (!loaded) status.textContent = 'Cargando…';
     try {
       const response = await fetch(projectUrl + '/rest/v1/rpc/nido_likes', {
         method: 'POST',
@@ -73,12 +84,14 @@ function addCharacterLikes({projectUrl, publicKey}) {
       liked = result.liked;
       loaded = true;
       button.setAttribute('aria-pressed', String(liked));
-      status.textContent = result.count + (result.count === 1 ? ' voto' : ' votos');
+      const count = document.createElement('strong');
+      count.textContent = new Intl.NumberFormat('es-PY').format(result.count);
+      status.replaceChildren(count, ' Me gusta');
     } catch {
       status.textContent = 'No se pudieron cargar los votos.';
       loaded = false;
     } finally {
-      button.textContent = loaded ? liked ? 'Quitar me gusta' : 'Me gusta' : 'Reintentar';
+      button.textContent = loaded ? liked ? '♥ Te gusta' : '♡ Me gusta' : 'Reintentar';
       button.disabled = false;
     }
   }
