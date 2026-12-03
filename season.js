@@ -34,3 +34,19 @@ if(typeof document!=='undefined'){
   addEventListener('nido-theme-change',refresh);new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['class']});refresh();motion.addEventListener?.('change',refresh);document.addEventListener('visibilitychange',refresh);setInterval(refresh,60000)
  }
 }
+
+(function showTetoEntrance(){
+  if(!document.querySelector('main article') || document.body.dataset.ambient!=='teto')return;
+  const entrance=document.createElement('div');
+  entrance.className='teto-entrance';
+  entrance.setAttribute('aria-hidden','true');
+  const plush=new Image();
+  plush.alt='';
+  plush.src='plush-front-cut.png';
+  plush.addEventListener('load',()=>{
+    if(document.body.dataset.ambient!=='teto')return;
+    entrance.append(plush);
+    document.body.append(entrance);
+    setTimeout(()=>entrance.remove(),2100);
+  },{once:true});
+})();

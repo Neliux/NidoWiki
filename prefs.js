@@ -17,17 +17,36 @@ gear.onclick=()=>panel.showModal();find('.close').onclick=()=>panel.close();pane
 let source='',waiting=false;
 const theme=find('#theme');let savedTheme=get('theme','auto');if(savedTheme==='rosa'){savedTheme='teto';set('theme','teto')}theme.value=savedTheme;theme.onchange=()=>{set('theme',theme.value);dispatchEvent(new Event('nido-theme-change'))};
 const today=()=>{const d=new Date();return d.getMonth()===11&&d.getDate()===28};
-function update(){let playing=!audio.paused;button.textContent=playing?'Pausar música':'Escuchar música';gear.classList.toggle('playing',playing)}
+let pauseTimer, countdownActive=false;
+function update(){if(countdownActive)return;let playing=!audio.paused;button.textContent=playing?'Pausar música':'Escuchar música';gear.classList.toggle('playing',playing)}
 audio.onplaying=audio.onpause=update;
-function stop(){waiting=false;audio.pause();source='';try{sessionStorage.setItem('nido-paused','1');sessionStorage.removeItem('track')}catch{}update()}
+function stop(){clearTimeout(pauseTimer);countdownActive=false;button.disabled=false;waiting=false;audio.pause();source='';try{sessionStorage.setItem('nido-paused','1');sessionStorage.removeItem('track')}catch{}update()}
 async function play(kind){waiting=false;source=kind;audio.volume=1;audio.playbackRate=1.5;try{await audio.play();try{sessionStorage.removeItem('nido-paused')}catch{}update()}catch(e){if(e.name==='NotAllowedError'){waiting=true}}}
-button.onclick=()=>{if(!audio.paused)stop();else{audio.currentTime=0;play('manual')}};
+const pauseCountdown=['5','4','3','2','1','0,5','0,4','0,3','0,2','0,1','0,05','0,04','0,03','0,02','0,01'];
+function startPauseCountdown(){
+  countdownActive=true;
+  button.disabled=true;
+  let index=0;
+  function tick(){
+    if(index===pauseCountdown.length){stop();return}
+    button.textContent='Pausando en '+pauseCountdown[index];
+    const delay=index<5?1000:500;
+    index++;
+    pauseTimer=setTimeout(tick,delay);
+  }
+  tick();
+}
+button.onclick=()=>{
+  if(countdownActive)return;
+  if(!audio.paused)startPauseCountdown();
+  else{audio.currentTime=0;play('manual')}
+};
 for(const box of panel.querySelectorAll('[type=checkbox]')){box.checked=get(box.id,'0')==='1';document.body.classList.toggle(box.id,box.checked);box.onchange=()=>{set(box.id,+box.checked);document.body.classList.toggle(box.id,box.checked)}}
 function resume(){let saved,paused=false;try{saved=JSON.parse(sessionStorage.getItem('track'));sessionStorage.removeItem('track');paused=sessionStorage.getItem('nido-paused')==='1'}catch{}
 if(saved&&Date.now()-saved.at<30000&&(saved.kind==='manual'||(today()))){audio.currentTime=saved.t;play(saved.kind)}
 else if(today()&&!paused)play('holiday')}
 addEventListener('pageshow',resume);
-addEventListener('pagehide',()=>{if(!audio.paused){try{sessionStorage.setItem('track',JSON.stringify({at:Date.now(),kind:source,t:audio.currentTime}))}catch{}audio.pause()}waiting=false});
+addEventListener('pagehide',()=>{clearTimeout(pauseTimer);countdownActive=false;button.disabled=false;if(!audio.paused){try{sessionStorage.setItem('track',JSON.stringify({at:Date.now(),kind:source,t:audio.currentTime}))}catch{}audio.pause()}waiting=false});
 for(const type of ['click','keydown'])document.addEventListener(type,e=>{if(waiting&&!panel.contains(e.target)&&!gear.contains(e.target))play(source)},true);
 let last=today();setInterval(()=>{if(last===today())return;last=today();if(last&&audio.paused)play('holiday');if(!last&&source==='holiday')stop()},30000)
 })();
