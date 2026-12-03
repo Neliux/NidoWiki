@@ -50,3 +50,18 @@ body.calm .teto-entrance{display:none}
 #settings select:disabled{opacity:.75}
 
 .teto-particle{will-change:transform}
+
+/* Keep seasonal backgrounds from overriding the dark reading surfaces. */
+body.night[data-ambient]{
+  --night-text:#f4f1f2;
+  --night-muted:#d2ccd5;
+  --night-link:#ffa5b6;
+  background:#17171c;
+  color:var(--night-text);
+}
+body.night[data-ambient] :is(.grid a,aside,.tabs){background:#24242a;color:var(--night-text);border-color:#66616b}
+body.night[data-ambient] aside h3{background:#36333e;color:var(--night-text)}
+body.night[data-ambient] :is(.grid h3,.grid p,.heading h2,article p,aside dd){color:var(--night-text)}
+body.night[data-ambient] :is(.hint,.heading span,dt,aside dt){color:var(--night-muted)}
+body.night[data-ambient] :is(.grid small,.bar a.active,.bar a:hover,.kicker,article a,aside a,#all,#empty button,summary){color:var(--night-link)}
+body.night[data-ambient] :is(article a,aside a){text-decoration:underline}
