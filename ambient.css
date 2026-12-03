@@ -65,3 +65,34 @@ body.night[data-ambient] :is(.grid h3,.grid p,.heading h2,article p,aside dd){co
 body.night[data-ambient] :is(.hint,.heading span,dt,aside dt){color:var(--night-muted)}
 body.night[data-ambient] :is(.grid small,.bar a.active,.bar a:hover,.kicker,article a,aside a,#all,#empty button,summary){color:var(--night-link)}
 body.night[data-ambient] :is(article a,aside a){text-decoration:underline}
+
+/* Christmas background and evergreen garland. */
+body[data-ambient="nieve"],body.night[data-ambient="nieve"]{
+  background-image:linear-gradient(var(--christmas-veil,#edf5f0dc),var(--christmas-veil,#edf5f0dc)),url(navidad.webp);
+  background-position:center,right 4vw bottom 5vh;
+  background-size:cover,min(50vw,460px) auto;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+body.night[data-ambient="nieve"]{--christmas-veil:#142522e6}
+body[data-ambient="nieve"] .cover{
+  background-image:linear-gradient(90deg,#102e2aaa,#142d32e6),url(navidad.webp);
+  background-position:center,21% center;
+  background-size:cover,contain;
+  background-repeat:no-repeat;
+}
+body[data-ambient="nieve"] :is(header,footer){position:relative}
+body[data-ambient="nieve"] :is(header,footer)::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:12px;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 60% 50%,#327651 0 24%,transparent 28%) 0 0/28px 9px repeat-x,
+    radial-gradient(ellipse at 40% 50%,#529769 0 22%,transparent 27%) 8px 4px/28px 8px repeat-x,
+    radial-gradient(circle,#c73b49 0 1.5px,transparent 2.5px) 6px 3px/81px 8px repeat-x,
+    linear-gradient(transparent 45%,#286044 48% 60%,transparent 64%);
+  opacity:.87;
+}
+body[data-ambient="nieve"] footer::after{top:0;bottom:auto}

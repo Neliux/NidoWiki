@@ -48,14 +48,14 @@ if(typeof document!=='undefined'){
       button.style.transform=`translate3d(${x-size/2}px,${y}px,0) rotate(${Math.sin(fallTime+i)*.23}rad)`;
     });
    }else{
-    for(let i=0;i<particles.length;i++){
-     const p=particles[i],x=p.x*w+Math.sin(t*.45+p.phase)*17,y=(p.y*(h+64)+t*(12+20*p.s))%(h+64)-32;c.save();c.translate(x,y);c.globalAlpha=.3+.5*p.k;c.rotate(Math.sin(t*.7+p.phase)*.55);
-     if(mode==='nieve'){c.fillStyle='#fff';c.shadowColor='#b7e4ef';c.shadowBlur=9;c.beginPath();c.arc(0,0,1.5+2.5*p.s,0,Math.PI*2);c.fill();if(i%11===0){c.strokeStyle='#fff9';c.lineWidth=1;c.beginPath();for(let a=0;a<6;a++){const z=a*Math.PI/3;c.moveTo(0,0);c.lineTo(Math.cos(z)*6,Math.sin(z)*6)}c.stroke()}}
+    for(let i=0;i<(mode==='nieve'?24:particles.length);i++){
+     const p=particles[i],x=p.x*w+Math.sin(t*.45+p.phase)*17,y=(p.y*(h+64)+t*(mode==='nieve'?5+9*p.s:12+20*p.s))%(h+64)-32;c.save();c.translate(x,y);c.globalAlpha=.3+.5*p.k;c.rotate(Math.sin(t*.7+p.phase)*.55);
+     if(mode==='nieve'){c.globalAlpha=.28+.32*p.k;c.fillStyle='#fff';c.shadowColor='#b7e4ef';c.shadowBlur=5;c.beginPath();c.arc(0,0,1+1.6*p.s,0,Math.PI*2);c.fill();if(i%11===0){c.strokeStyle='#fff9';c.lineWidth=1;c.beginPath();for(let a=0;a<6;a++){const z=a*Math.PI/3;c.moveTo(0,0);c.lineTo(Math.cos(z)*6,Math.sin(z)*6)}c.stroke()}}
      else if(mode==='confeti'){c.fillStyle=['#e3ae39','#e45e58','#47a6a1','#8b79bd'][i%4];c.fillRect(-2,-5,4,10)}
      else if(mode==='murciélagos'){c.translate((t*(18+24*p.s)+p.x*w)%(w+70)-35,Math.sin(t*1.6+p.phase)*13);c.scale(.5+p.s*.4,.7);c.fillStyle='#241a32';c.fill(new Path2D('M-20 -7 Q-10 -8 -3 0 L-2 -5 L0 -2 L3 -5 L3 0 Q10 -8 20 -7 Q14 -4 14 3 Q7 1 0 9 Q-6 1 -14 3 Q-14 -4 -20 -7'))}
      else if(mode==='corazones'){c.fillStyle=i%2?'#d34d70':'#e690a6';c.font=(10+12*p.s)+'px Georgia';c.fillText('♥',0,0)}
      else{c.fillStyle=mode==='hojas'?(i%2?'#648f45':'#31866a'):(i%2?'#bf6c88':'#e1adbd');c.beginPath();c.ellipse(0,0,3+p.s*2,7+p.s*4,0,0,Math.PI*2);c.fill()}
-     c.restore();p.y+=step*(.015+p.s*.013);if(p.y>1.2)p.y=-.08;p.spin+=step*(.2+p.s*.3);
+     c.restore();p.y+=step*(mode==='nieve'?0:.015+p.s*.013);if(p.y>1.2)p.y=-.08;p.spin+=step*(.2+p.s*.3);
     }
    }
    if(!motion.matches&&!document.hidden&&!document.body.classList.contains('calm'))frame=requestAnimationFrame(draw)
