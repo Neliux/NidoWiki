@@ -1,16 +1,42 @@
-body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;background:#0e1020;color:#fff;font:16px/1.5 system-ui,sans-serif}
-body,*{box-sizing:border-box}
-.donation-backdrop{position:fixed;inset:0;z-index:-1;background:linear-gradient(#10102845,#10101ba8),url(donar-fondo.webp) center/cover;animation:donation-drift 15s ease-in-out infinite alternate}
-body{isolation:isolate}
-@keyframes donation-drift{to{transform:scale(1.13) translate(1.5%, -1%)}}
-.donation-panel{width:min(100%,510px);padding:clamp(18px,4vw,34px);text-align:center;border:1px solid #ff7d9472;border-radius:20px;background:#131322b8;box-shadow:0 20px 70px #0008}
-.donation-back{color:#ded6e4}h1{margin:10px 0;font-size:clamp(2rem,7vw,3rem);line-height:1.05}
-button{font:inherit;cursor:pointer;min-height:44px;padding:7px 14px;border-radius:9px;color:#fff;background:#a62142;border:1px solid #f27c99}
-button:hover{background:#c32951}button:focus-visible,a:focus-visible{outline:2px solid #ff9eb9;outline-offset:4px}
-#message{font-weight:850;color:#ff8caa;font-size:clamp(1.35rem,5vw,1.85rem);margin:12px 0 18px}
-#message.pop{animation:donation-pop 320ms ease-out}
-@keyframes donation-pop{35%{transform:scale(1.08)}}
-figure{margin:0 auto 15px}figure img{display:block;width:min(100%,360px);height:auto;margin:auto;border-radius:10px;background:white}
-figcaption{margin:9px auto 0;color:#e1d6e2;font-size:.86rem}
-#sound{background:#252437;border-color:#7b7186;font-size:.84rem}
-@media(prefers-reduced-motion:reduce){.donation-backdrop,#message.pop{animation:none}}
+* {box-sizing:border-box}
+body {
+  margin:0;min-height:100svh;display:grid;align-content:center;justify-items:center;
+  padding:clamp(16px,5vw,54px);background:#101622;color:#fff;
+  font:16px/1.5 system-ui,sans-serif;isolation:isolate;
+}
+.donation-backdrop {
+  position:fixed;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#15112316,#0a122552),url(donar-fondo.webp) center 35%/cover no-repeat;
+}
+.donation-layout {width:min(100%,930px)}
+.donation-back {display:inline-block;margin-bottom:12px;padding:7px 12px;border-radius:6px;color:#fff;background:#111827e8;text-decoration:none}
+.donation-panel {
+  display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden;
+  border:1px solid #f5adba80;border-radius:22px;background:#151728df;
+  box-shadow:0 20px 60px #080b1859;
+}
+.donation-intro,.donation-payment {padding:clamp(20px,4vw,42px)}
+.donation-intro {align-self:center}
+h1 {margin:0;font-size:clamp(2.55rem,6vw,4.7rem);line-height:1;letter-spacing:-.055em}
+h1 span {color:#ff93ad}
+.donation-intro>p {color:#e9e5ee;margin:18px 0 24px}
+.donation-message {padding:14px 16px;border-left:3px solid #ff829f;border-radius:0 8px 8px 0;background:#291a2a}
+#message {margin:0 0 12px;color:#ff9fb4;font-size:clamp(1.2rem,3.6vw,1.7rem);font-weight:800}
+#message.pop {animation:donation-pop 300ms ease-out}
+@keyframes donation-pop {35%{transform:translateY(-3px)}}
+button {font:inherit;cursor:pointer;min-height:44px;padding:7px 12px;border-radius:7px;color:#fff;background:#992243;border:1px solid #ed7797}
+button:hover {background:#b4264d}
+button:focus-visible,a:focus-visible {outline:2px solid #ff9eb9;outline-offset:4px}
+.donation-payment {background:#141c30e8;text-align:center}
+h2 {margin:0 0 14px;font-size:1.25rem}
+figure {margin:0}
+figure img {display:block;width:min(100%,300px);height:auto;margin:auto;border-radius:10px;background:#fff}
+figcaption {margin:12px auto 0;color:#e1dce7;font-size:.875rem;max-width:33ch}
+.credits-footer {margin-top:16px}
+.credits-footer a {display:inline-block;padding:4px 9px;border:1px solid #fff5;border-radius:5px;background:#111827e8;color:#fff;text-decoration:none;font-size:.75rem}
+@media(max-width:650px){
+  .donation-panel {grid-template-columns:1fr}
+  .donation-backdrop {background-position:center,left top}
+  .donation-layout {padding-top:clamp(60px,18vw,115px)}
+}
+@media(prefers-reduced-motion:reduce){#message.pop{animation:none}}

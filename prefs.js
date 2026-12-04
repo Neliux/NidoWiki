@@ -5,7 +5,6 @@ panel.innerHTML=`<button class="close" aria-label="Cerrar ajustes">×</button><h
 <label>Modo oscuro<input type="checkbox" id="night"></label>
 <label>Texto grande<input type="checkbox" id="large"></label>
 <label>Reducir animaciones<input type="checkbox" id="calm"></label>
-<label>Fondo navideño más visible<input type="checkbox" id="christmas-clear"></label>
 <label class="theme-row">Ambiente<select id="theme"><option value="auto">Según la fecha</option><option value="nieve">Navidad</option><option value="fuegos">Año Nuevo</option><option value="corazones">San Valentín</option><option value="hojas">Día de la Tierra</option><option value="confeti">Día de la Amistad</option><option value="pétalos">Primavera</option><option value="murciélagos">Halloween</option><option value="teto">Teto</option><option value="off">Sin efectos</option></select></label>
 `;
 document.body.append(panel);

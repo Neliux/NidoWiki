@@ -122,17 +122,9 @@ body[data-ambient="nieve"] .cover {
   --christmas-cover-shade:linear-gradient(90deg,#102e2a30,#142d32e6 77%);
   background-image:var(--christmas-cover-shade),url(navidad.webp);
 }
-body.christmas-clear[data-ambient="nieve"] {--christmas-veil:#edf5f078}
-body.night.christmas-clear[data-ambient="nieve"] {--christmas-veil:#14252288}
-body.christmas-clear[data-ambient="nieve"] .cover {
-  --christmas-cover-shade:linear-gradient(90deg,#102e2a08,#142d32bd 82%);
-}
 @media(max-width:680px){
   body[data-ambient="nieve"] .cover {
     --christmas-cover-shade:linear-gradient(180deg,#102e2a12 10%,#142d32e6 95%);
     background-position:center,center top;
-  }
-  body.christmas-clear[data-ambient="nieve"] .cover {
-    --christmas-cover-shade:linear-gradient(180deg,transparent 12%,#142d32bf 95%);
   }
 }
