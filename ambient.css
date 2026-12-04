@@ -96,3 +96,22 @@ body[data-ambient="nieve"] :is(header,footer)::after{
   opacity:.87;
 }
 body[data-ambient="nieve"] footer::after{top:0;bottom:auto}
+
+/* Earth Day roots grow up the page edges, outside the text column. */
+body[data-ambient="hojas"]::before,
+body[data-ambient="hojas"]::after {
+  content:"";position:fixed;bottom:0;left:0;
+  width:min(12vw,115px);height:75vh;pointer-events:none;z-index:2;
+  opacity:.26;transform-origin:bottom left;
+  background:
+    radial-gradient(ellipse at -25% 80%,transparent 65%,#518d50 65.6% 66.5%,transparent 67%) left bottom/65% 100%,
+    radial-gradient(ellipse at 1% 100%,transparent 61%,#518d50 61.5% 62.5%,transparent 63%) left bottom/92% 69%,
+    radial-gradient(ellipse at 0 100%,transparent 57%,#518d50 58% 59%,transparent 60%) left 40%/55% 28%,
+    radial-gradient(ellipse at 2% 100%,transparent 54%,#518d50 55% 56%,transparent 57%) left 75%/100% 23%;
+  background-repeat:no-repeat;
+  animation:nido-root-growth 1.7s ease-out both;
+}
+body[data-ambient="hojas"]::after{left:auto;right:0;scale:-1 1;transform-origin:bottom right}
+@keyframes nido-root-growth{from{transform:scaleY(.04);opacity:0}}
+@media(prefers-reduced-motion:reduce){body[data-ambient="hojas"]::before,body[data-ambient="hojas"]::after{animation:none}}
+body.calm[data-ambient="hojas"]::before,body.calm[data-ambient="hojas"]::after{animation:none}
