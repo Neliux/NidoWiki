@@ -14,3 +14,11 @@
   background:#ffffff0c;color:#fff;transform:none;box-shadow:none;
 }
 #settings button.listen:focus-visible {outline:2px solid #c3c0c6;outline-offset:2px}
+
+#settings button.listen {
+  display:flex;
+  margin:16px auto 0;
+  padding:4px 9px;
+  color:#827d87;
+  font-size:.72rem;
+}
