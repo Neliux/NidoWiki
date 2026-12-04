@@ -16,7 +16,7 @@ gear.onclick=()=>panel.showModal();find('.close').onclick=()=>panel.close();pane
 
 let source='',waiting=false;
 const theme=find('#theme');let savedTheme=get('theme','auto');if(savedTheme==='rosa'){savedTheme='teto';set('theme','teto')}theme.value=savedTheme;theme.onchange=()=>{set('theme',theme.value);dispatchEvent(new Event('nido-theme-change'))};
-const today=()=>{const d=new Date();return d.getMonth()===11&&d.getDate()===28};
+const today=()=>{const d=new Date();return d.getMonth()===3&&d.getDate()===1};
 let pauseTimer, countdownActive=false;
 function update(){if(countdownActive)return;let playing=!audio.paused;button.textContent=playing?'Pausar música':'Escuchar música';gear.classList.toggle('playing',playing)}
 audio.onplaying=audio.onpause=update;
