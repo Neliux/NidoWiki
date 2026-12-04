@@ -23,11 +23,11 @@ audio.onplaying=audio.onpause=update;
 function stop(){clearTimeout(pauseTimer);countdownActive=false;button.disabled=false;waiting=false;audio.pause();source='';try{sessionStorage.setItem('nido-paused','1');sessionStorage.removeItem('track')}catch{}update()}
 async function play(kind){waiting=false;source=kind;audio.volume=1;audio.playbackRate=1.5;try{await audio.play();try{sessionStorage.removeItem('nido-paused')}catch{}update()}catch(e){if(e.name==='NotAllowedError'){waiting=true}}}
 const pauseCountdown=[
-  ...Array.from({length:15},(_,index)=>String(15-index)),
+  '3','2','1',
   '0,5','0,4','0,3','0,2','0,1','0,05','0,04','0,03','0,02','0,01',
 ];
 let pauseDeadline=0;
-function startPauseCountdown(deadline=Date.now()+15000){
+function startPauseCountdown(deadline=Date.now()+5000){
   pauseDeadline=deadline;
   countdownActive=true;
   button.disabled=true;
@@ -40,10 +40,10 @@ function startPauseCountdown(deadline=Date.now()+15000){
       update();
       return;
     }
-    const elapsed=15000-Math.min(15000,remaining);
-    const index=elapsed<12000?Math.floor(elapsed/800):15+Math.floor((elapsed-12000)/300);
+    const elapsed=5000-Math.min(5000,remaining);
+    const index=elapsed<3000?Math.floor(elapsed/1000):3+Math.floor((elapsed-3000)/200);
     button.textContent='Pausar música en '+pauseCountdown[index];
-    const next=index<15?(index+1)*800:12000+(index-14)*300;
+    const next=index<3?(index+1)*1000:3000+(index-2)*200;
     pauseTimer=setTimeout(tick,Math.max(1,next-elapsed));
   }
   tick();
