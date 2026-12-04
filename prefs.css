@@ -22,3 +22,18 @@
   color:#827d87;
   font-size:.72rem;
 }
+
+.april-card {
+  padding:6px 10px;border:1px solid #ff8691;border-radius:7px;
+  background:#c51d39;color:white;font:bold .75rem/1.2 system-ui,sans-serif;
+  box-shadow:0 0 12px #e9385d77;max-width:100px;
+}
+.april-card:hover,.april-card:focus-visible {background:#ee3658}
+#april-dialog {width:min(90vw,420px);padding:24px;border:1px solid #e45272;border-radius:12px;background:#201a25;color:#fff}
+#april-dialog::backdrop {background:#000a}
+#april-dialog h2 {margin:0 0 18px}
+#april-dialog button {padding:8px 12px;border-radius:6px;border:1px solid #e45272;color:inherit;background:#392330;cursor:pointer}
+#april-dialog button:disabled {opacity:.65;cursor:default}
+#april-dialog .april-count {font-variant-numeric:tabular-nums}
+#april-dialog form {margin-top:12px}
+@media(max-width:520px){header .wrap:has(.april-card){gap:6px}header .wrap:has(.april-card) .share span{display:none}.april-card{padding:5px 6px}}
