@@ -115,3 +115,24 @@ body[data-ambient="hojas"]::after{left:auto;right:0;scale:-1 1;transform-origin:
 @keyframes nido-root-growth{from{transform:scaleY(.04);opacity:0}}
 @media(prefers-reduced-motion:reduce){body[data-ambient="hojas"]::before,body[data-ambient="hojas"]::after{animation:none}}
 body.calm[data-ambient="hojas"]::before,body.calm[data-ambient="hojas"]::after{animation:none}
+
+body[data-ambient="nieve"] {--christmas-veil:#edf5f0ae;background-size:cover,min(62vw,550px) auto}
+body.night[data-ambient="nieve"] {--christmas-veil:#142522b8}
+body[data-ambient="nieve"] .cover {
+  --christmas-cover-shade:linear-gradient(90deg,#102e2a30,#142d32e6 77%);
+  background-image:var(--christmas-cover-shade),url(navidad.webp);
+}
+body.christmas-clear[data-ambient="nieve"] {--christmas-veil:#edf5f078}
+body.night.christmas-clear[data-ambient="nieve"] {--christmas-veil:#14252288}
+body.christmas-clear[data-ambient="nieve"] .cover {
+  --christmas-cover-shade:linear-gradient(90deg,#102e2a08,#142d32bd 82%);
+}
+@media(max-width:680px){
+  body[data-ambient="nieve"] .cover {
+    --christmas-cover-shade:linear-gradient(180deg,#102e2a12 10%,#142d32e6 95%);
+    background-position:center,center top;
+  }
+  body.christmas-clear[data-ambient="nieve"] .cover {
+    --christmas-cover-shade:linear-gradient(180deg,transparent 12%,#142d32bf 95%);
+  }
+}
