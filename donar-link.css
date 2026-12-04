@@ -1,0 +1,5 @@
+header .donate-link{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:4px 10px;border:1px solid #de5774;border-radius:6px;background:#4a1827;color:#fff;font:bold .79rem system-ui,sans-serif;white-space:nowrap}
+header .donate-link + .read{margin-left:0}
+header .donate-link:hover{background:#8f2340}
+header .donate-link:focus-visible{outline:2px solid #ff94ae;outline-offset:3px}
+@media(max-width:480px){header .wrap:has(.donate-link){gap:5px}header .donate-link{padding-inline:6px}}

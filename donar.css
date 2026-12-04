@@ -1,0 +1,16 @@
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;background:#0e1020;color:#fff;font:16px/1.5 system-ui,sans-serif}
+body,*{box-sizing:border-box}
+.donation-backdrop{position:fixed;inset:0;z-index:-1;background:linear-gradient(#10102875,#10101be8),url(donar-fondo.webp) center/cover;animation:donation-drift 20s ease-in-out infinite alternate}
+body{isolation:isolate}
+@keyframes donation-drift{to{transform:scale(1.07) translateX(1%)}}
+.donation-panel{width:min(100%,510px);padding:clamp(18px,4vw,34px);text-align:center;border:1px solid #ff7d9472;border-radius:20px;background:#131322e8;box-shadow:0 20px 70px #0008}
+.donation-back{color:#ded6e4}h1{margin:10px 0;font-size:clamp(2rem,7vw,3rem);line-height:1.05}
+button{font:inherit;cursor:pointer;min-height:44px;padding:7px 14px;border-radius:9px;color:#fff;background:#a62142;border:1px solid #f27c99}
+button:hover{background:#c32951}button:focus-visible,a:focus-visible{outline:2px solid #ff9eb9;outline-offset:4px}
+#message{font-weight:850;color:#ff8caa;font-size:clamp(1.35rem,5vw,1.85rem);margin:12px 0 18px}
+#message.pop{animation:donation-pop 320ms ease-out}
+@keyframes donation-pop{35%{transform:scale(1.08)}}
+figure{margin:0 auto 15px}figure img{display:block;width:min(100%,360px);height:auto;margin:auto;border-radius:10px;background:white}
+figcaption{margin:9px auto 0;color:#e1d6e2;font-size:.86rem}
+#sound{background:#252437;border-color:#7b7186;font-size:.84rem}
+@media(prefers-reduced-motion:reduce){.donation-backdrop,#message.pop{animation:none}}
