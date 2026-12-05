@@ -14,7 +14,7 @@ if(typeof document!=='undefined'){
   let activePlushSound;
   function playPlushSound(){
     activePlushSound?.pause();
-    const doubleSound=Math.random()<.05;
+    const doubleSound=Math.random()<.30;
     const first=new Audio('teto-sound.mp3');
     first.playbackRate=1;
     activePlushSound=first;
