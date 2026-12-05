@@ -18,3 +18,6 @@ header .read{margin-left:auto}.cover{background:#10151f url(portada.webp) center
 .cover{transition:background-color .7s,filter .7s}.cover:has(canvas){isolation:isolate}.cover canvas,.ambient{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.ambient{position:fixed;z-index:8}.cover .wrap{z-index:2}.grid a img{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .4s}.grid a:hover img{transform:scale(1.045) rotate(-1deg);filter:contrast(1.04)}.grid a div{transition:transform .3s}.grid a:hover div{transform:translateX(3px)}
 body[data-ambient="teto"] .cover{background-image:linear-gradient(100deg,#22232ad9,#6f3348aa),url(portada.webp)}
 @media(prefers-reduced-motion:reduce){.grid a img,.grid a div{transition:none}}
+
+.cover h1{background:#fff;padding:8px 10px;border-radius:5px;box-shadow:0 5px 22px #0006;overflow:hidden;mix-blend-mode:normal}
+.cover h1 img{width:100%;margin:0}

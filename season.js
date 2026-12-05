@@ -11,8 +11,27 @@ if(typeof document!=='undefined'){
   const rand=Math.random,particles=Array.from({length:88},()=>({x:rand(),y:rand(),s:.4+rand()*.9,k:rand(),phase:rand()*7,spin:rand()*6}));
   function resize(){const r=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*r;canvas.height=h*r;c.setTransform(r,0,0,r,0,0)}
   addEventListener('resize',resize,{passive:true});resize();
-  const sound=new Audio('teto-sound.mp3');
-  sound.preload='none';
+  let activePlushSound;
+  function playPlushSound(){
+    activePlushSound?.pause();
+    const doubleSound=Math.random()<.05;
+    const first=new Audio('teto-sound.mp3');
+    first.playbackRate=1;
+    activePlushSound=first;
+    if(doubleSound){
+      const replay=()=>{
+        if(!Number.isFinite(first.duration)||first.duration<=0||first.currentTime<first.duration*.8)return;
+        first.removeEventListener('timeupdate',replay);
+        first.pause();
+        const second=new Audio('teto-sound.mp3');
+        second.playbackRate=2;
+        activePlushSound=second;
+        second.play().catch(()=>{});
+      };
+      first.addEventListener('timeupdate',replay);
+    }
+    first.play().catch(()=>{});
+  }
   const plushies=Array.from({length:6},(_,index)=>{
     const button=document.createElement('button');
     button.className='teto-particle';
@@ -23,7 +42,7 @@ if(typeof document!=='undefined'){
     image.alt='';
     image.src=index%2?'plush-side-cut.png':'plush-front-cut.png';
     button.append(image);
-    button.onclick=()=>{sound.currentTime=0;sound.play().catch(()=>{})};
+    button.onclick=playPlushSound;
     document.body.append(button);
     return button;
   });
