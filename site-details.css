@@ -18,6 +18,5 @@ body.calm header a.read {animation:none}
 .credits-content dt {font-weight:750;font-size:1.25rem}
 .credits-content dd {margin:3px 0 0;color:#dedceb}
 .credits-content a {color:#ffdea1}
-
-.credits-content>a:first-child{display:inline-flex;align-items:center;background:#f8f8f7;padding:6px 8px;border-radius:5px;box-shadow:0 2px 12px #0004}
+.credits-content>a:first-child{display:inline-flex;align-items:center;padding:6px 8px}
 .credits-content>a:first-child img{display:block}

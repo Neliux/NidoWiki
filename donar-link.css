@@ -5,7 +5,8 @@ header .donate-link:focus-visible{outline:2px solid #ff94ae;outline-offset:3px}
 @media(max-width:480px){header .wrap:has(.donate-link){gap:5px}header .donate-link{padding-inline:6px}}
 header .donate-link span {margin-left:.3em;color:#ff9db4;font-size:.76em}
 
-.logo{background:#f8f8f7;border-radius:4px;padding:4px;flex:none;box-shadow:0 1px 6px #0004}
+/* El logotipo usa tinta negra sobre una base clara para no perder contraste en el encabezado oscuro. */
+.logo{padding:4px;flex:none}
 .logo img{display:block;width:100%!important;transform:none!important}
 .donate-link.donate-burst{position:relative;transform-origin:center;animation:donate-hop 360ms cubic-bezier(.2,.8,.3,1) both}
 .donate-link.donate-burst::before,.donate-link.donate-burst::after{content:'✦';position:absolute;z-index:2;color:#ffe58a;text-shadow:0 0 8px #fff4b5;pointer-events:none;opacity:0}

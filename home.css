@@ -19,5 +19,5 @@ header .read{margin-left:auto}.cover{background:#10151f url(portada.webp) center
 body[data-ambient="teto"] .cover{background-image:linear-gradient(100deg,#22232ad9,#6f3348aa),url(portada.webp)}
 @media(prefers-reduced-motion:reduce){.grid a img,.grid a div{transition:none}}
 
-.cover h1{background:#fff;padding:8px 10px;border-radius:5px;box-shadow:0 5px 22px #0006;overflow:hidden;mix-blend-mode:normal}
+.cover h1{background:transparent;overflow:hidden;mix-blend-mode:normal}
 .cover h1 img{width:100%;margin:0}
