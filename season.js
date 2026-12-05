@@ -75,8 +75,15 @@ if(typeof document!=='undefined'){
   plush.src='plush-front-cut.png';
   plush.addEventListener('load',()=>{
     if(document.body.dataset.ambient!=='teto')return;
+    const entranceSound=new Audio('teto-sound.mp3');
+    entranceSound.preload='auto';
+    entranceSound.playbackRate=.68;
+    entranceSound.preservesPitch=false;
+    entranceSound.webkitPreservesPitch=false;
+    entranceSound.mozPreservesPitch=false;
     entrance.append(plush);
     document.body.append(entrance);
+    entranceSound.play().catch(()=>{});
     setTimeout(()=>entrance.remove(),2100);
   },{once:true});
 })();
