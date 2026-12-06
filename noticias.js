@@ -18,7 +18,6 @@
   const status = panel.querySelector('.news-status');
   const toggle = panel.querySelector('.news-notify');
   const readKey = 'nido-news-read';
-  const noticeKey = 'nido-news-notices';
   const read = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
   };
@@ -28,8 +27,19 @@
   let seen = new Set(read(readKey, []));
   let entries = [];
   let loaded = false;
-  let enabled = read(noticeKey, false);
-  const notified = new Set(read('nido-news-delivered', []));
+  let enabled = false;
+  const pushApi = 'https://eyvzpzwagdccphsktogu.supabase.co/functions/v1/nido-news-push';
+  const pushKey = 'BJ4KDWOpnEYW8H1EJjD26bMiGQ2dfjZza12XQdvnZcRSU-Xq8t12qdRzsgBf2f07hElCYwk9a29tDlE1oBYopBQ';
+  const worker = 'noticias-sw.js';
+  const register = () => navigator.serviceWorker.register(worker);
+  async function send(action, subscription, token) {
+    const response = await fetch(pushApi, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({action, subscription, token})
+    });
+    if (!response.ok) throw Error('Push subscription failed');
+  }
   function updateBadge() {
     const total = entries.filter(item => !seen.has(item.id)).length;
     badge.hidden = total === 0;
@@ -70,32 +80,45 @@
     toggle.setAttribute('aria-pressed', String(enabled));
   }
   toggle.onclick = async () => {
-    if (enabled) {
-      enabled = false;
-      status.textContent = 'Avisos desactivados.';
-    } else {
-      if (!('Notification' in window) || !('serviceWorker' in navigator)) {
-        status.textContent = 'Este navegador no admite avisos web en esta vista.';
-        return;
-      }
-      try {
-        if (await Notification.requestPermission() !== 'granted') {
-          status.textContent = 'El navegador no concedió permiso para mostrar avisos.';
-          return;
-        }
-        await navigator.serviceWorker.register('noticias-sw.js');
-        for (const item of entries) notified.add(item.id);
-        save('nido-news-delivered', [...notified]);
-        enabled = true;
-        status.textContent = 'Avisos activados mientras la wiki esté abierta.';
-      } catch {
-        status.textContent = 'No se pudieron activar los avisos.';
-        return;
-      }
+    if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+      status.textContent = 'Si usas iPhone o iPad, añade la wiki a la pantalla de inicio y ábrela desde allí.';
+      return;
     }
-    save(noticeKey, enabled);
-    updateToggle();
+    toggle.disabled = true;
+    try {
+      const registration = await register();
+      let subscription = await registration.pushManager.getSubscription();
+      let token = read('nido-push-token', '');
+      if (enabled && subscription) {
+        if (token) await send('unsubscribe', subscription, token);
+        await subscription.unsubscribe();
+        save('nido-push-active', false);
+        enabled = false;
+        status.textContent = 'Notificaciones desactivadas.';
+      } else {
+        const key = Uint8Array.from(atob(pushKey.replace(/-/g,'+').replace(/_/g,'/') + '='), c => c.charCodeAt(0));
+        subscription ??= await registration.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:key});
+        token ||= Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2,'0')).join('');
+        save('nido-push-token', token);
+        await send('subscribe', subscription, token);
+        save('nido-push-active', true);
+        enabled = true;
+        status.textContent = 'Recibirás novedades incluso con la wiki cerrada.';
+      }
+    } catch {
+      status.textContent = 'No se pudo cambiar la suscripción. Revisa los permisos de notificaciones e inténtalo de nuevo.';
+    } finally {
+      toggle.disabled = false;
+      updateToggle();
+    }
   };
+  if ('serviceWorker' in navigator && 'PushManager' in window) {
+    navigator.serviceWorker.getRegistration().then(async registration => {
+      enabled = Boolean(read('nido-push-active', false) && window.Notification?.permission === 'granted' &&
+        await registration?.pushManager.getSubscription());
+      updateToggle();
+    }).catch(() => {});
+  }
   async function refresh() {
     try {
       const response = await fetch('noticias.json', {cache:'no-store'});
@@ -105,23 +128,12 @@
       draw();
       if (panel.open) markSeen();
       else updateBadge();
-      if (!enabled || window.Notification?.permission !== 'granted') return;
-      const registration = await navigator.serviceWorker.getRegistration();
-      if (!registration?.active) return;
-      for (const item of entries) {
-        if (seen.has(item.id) || notified.has(item.id)) continue;
-        await registration.showNotification(item.titulo, {
-          body:item.texto, icon:'sello.webp', tag:'nido-news-' + item.id
-        });
-        notified.add(item.id);
-        save('nido-news-delivered', [...notified]);
-      }
     } catch {
       if (!loaded && panel.open) status.textContent = 'No se pudieron cargar las noticias. Intenta de nuevo.';
     }
   }
   trigger.onclick = () => {
-    status.textContent = enabled ? 'Avisos activados mientras la wiki esté abierta.' : '';
+    status.textContent = enabled ? 'Notificaciones activadas para este dispositivo.' : '';
     panel.showModal();
     markSeen();
     refresh();
@@ -133,6 +145,13 @@
       updateBadge();
     }
   });
+  const footer = document.querySelector('footer');
+  if (footer) {
+    const note = document.createElement('div');
+    note.className = 'news-footer-note';
+    note.innerHTML = '<p>Recarga la página de vez en cuando: hacemos cambios sin aviso.</p><details><summary>Sobre la wiki y los avisos</summary><p>MARCE creó el manga y Neliux creó la wiki. Los enlaces externos se rigen por las condiciones de sus respectivos sitios. Si activas los avisos, guardamos la suscripción de tu navegador para enviarte noticias. Puedes desactivarlos desde la campana.</p></details>';
+    footer.append(note);
+  }
   updateToggle();
   updateBadge();
   refresh();
