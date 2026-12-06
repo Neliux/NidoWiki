@@ -31,7 +31,7 @@
   const pushApi = 'https://eyvzpzwagdccphsktogu.supabase.co/functions/v1/nido-news-push';
   const pushKey = 'BJ4KDWOpnEYW8H1EJjD26bMiGQ2dfjZza12XQdvnZcRSU-Xq8t12qdRzsgBf2f07hElCYwk9a29tDlE1oBYopBQ';
   const worker = 'noticias-sw.js';
-  const register = () => navigator.serviceWorker.register(worker);
+  let pushRegistration;
   async function send(action, subscription, token) {
     const response = await fetch(pushApi, {
       method: 'POST',
@@ -84,14 +84,19 @@
       status.textContent = 'Si usas iPhone o iPad, añade la wiki a la pantalla de inicio y ábrela desde allí.';
       return;
     }
+    if (!pushRegistration) {
+      status.textContent = 'Estamos preparando los avisos. Vuelve a pulsar en unos segundos.';
+      return;
+    }
     toggle.disabled = true;
     try {
-      const registration = await register();
-      let subscription = await registration.pushManager.getSubscription();
+      const registration = pushRegistration;
+      let subscription;
       let token = read('nido-push-token', '');
-      if (enabled && subscription) {
-        if (token) await send('unsubscribe', subscription, token);
-        await subscription.unsubscribe();
+      if (enabled) {
+        subscription = await registration.pushManager.getSubscription();
+        if (subscription && token) await send('unsubscribe', subscription, token);
+        if (subscription) await subscription.unsubscribe();
         save('nido-push-active', false);
         enabled = false;
         status.textContent = 'Notificaciones desactivadas.';
@@ -113,7 +118,8 @@
     }
   };
   if ('serviceWorker' in navigator && 'PushManager' in window) {
-    navigator.serviceWorker.getRegistration().then(async registration => {
+    navigator.serviceWorker.register(worker).then(() => navigator.serviceWorker.ready).then(async registration => {
+      pushRegistration = registration;
       enabled = Boolean(read('nido-push-active', false) && window.Notification?.permission === 'granted' &&
         await registration?.pushManager.getSubscription());
       updateToggle();
