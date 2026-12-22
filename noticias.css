@@ -65,3 +65,5 @@
 
 .news-footer-note .news-footer-toggle {position:relative;z-index:1;margin-top:8px;cursor:pointer}
 .news-footer-note #news-footer-info[hidden] {display:none}
+
+.news-footer-note #news-footer-info {color:#111;font-weight:700;background:#f5edf1;padding:9px 12px;border-radius:6px}
