@@ -20,10 +20,6 @@ body {
 h1 {margin:0;font-size:clamp(2.55rem,6vw,4.7rem);line-height:1;letter-spacing:-.055em}
 h1 span {color:#ff93ad}
 .donation-intro>p {color:#e9e5ee;margin:18px 0 24px}
-.donation-message {padding:14px 16px;border-left:3px solid #ff829f;border-radius:0 8px 8px 0;background:#291a2a}
-#message {margin:0 0 12px;color:#ff9fb4;font-size:clamp(1.2rem,3.6vw,1.7rem);font-weight:800}
-#message.pop {animation:donation-pop 300ms ease-out}
-@keyframes donation-pop {35%{transform:translateY(-3px)}}
 button {font:inherit;cursor:pointer;min-height:44px;padding:7px 12px;border-radius:7px;color:#fff;background:#992243;border:1px solid #ed7797}
 button:hover {background:#b4264d}
 button:focus-visible,a:focus-visible {outline:2px solid #ff9eb9;outline-offset:4px}
@@ -39,10 +35,7 @@ figcaption {margin:12px auto 0;color:#e1dce7;font-size:.875rem;max-width:33ch}
   .donation-backdrop {background-position:center,left top}
   .donation-layout {padding-top:clamp(60px,18vw,115px)}
 }
-@media(prefers-reduced-motion:reduce){#message.pop{animation:none}}
 
-.donation-message {text-align:center}
-#message {min-height:2.7em;margin:0 auto 8px;display:grid;place-items:center}
 #claw-mascot {display:block;width:min(100%,192px);margin:0 auto;padding:0;background:none;border:0}
 .claw-float {display:block;animation:claw-float 3.6s ease-in-out infinite}
 .claw-sprite {display:block;position:relative;transform-origin:50% 82%}
@@ -53,3 +46,23 @@ figcaption {margin:12px auto 0;color:#e1dce7;font-size:.875rem;max-width:33ch}
 .claw-thanks {font-size:.82rem;color:#efe1eb;margin:9px 0 0}
 @keyframes claw-float {50% {transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce) {.claw-float {animation:none}}
+
+.claw-side {
+  position:fixed;z-index:2;right:max(12px, env(safe-area-inset-right));
+  bottom:max(15px, env(safe-area-inset-bottom));
+  width:clamp(84px,12vw,155px); 
+}
+#claw-mascot {width:100%}
+.claw-bubble {
+  position:absolute;right:calc(100% + 12px);bottom:35%;width:max-content;
+  max-width:min(52vw,245px);margin:0;padding:10px 13px;border-radius:16px;
+  background:#fff4f8;color:#311827;border:1px solid #e993ae;
+  box-shadow:0 4px 18px #0005;font-weight:700;overflow-wrap:anywhere;
+}
+.claw-bubble:empty {display:none}
+.claw-bubble::after {
+  content:'';position:absolute;left:100%;bottom:12px;width:9px;height:9px;
+  background:#fff4f8;border-top:1px solid #e993ae;border-right:1px solid #e993ae;
+  transform:translateX(-4px) rotate(45deg);
+}
+@media(max-width:1240px) {body {padding-bottom:calc(clamp(84px,12vw,155px) + 30px)}}

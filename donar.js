@@ -9,7 +9,7 @@ const message = document.querySelector('#message');
 const mascot = document.querySelector('#claw-mascot');
 const sprite = mascot.querySelector('.claw-sprite');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let position = 0;
+let position = -1;
 let audioContext;
 let bounce;
 
