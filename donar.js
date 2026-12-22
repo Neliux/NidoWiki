@@ -14,28 +14,7 @@ let previousLine;
 let phraseQueue = [];
 const clickSound = new Audio('claw-pop.mp3');
 clickSound.preload = 'auto';
-let audioContext;
 let bounce;
-
-function playRoar() {
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!Audio) return;
-  audioContext ||= new Audio();
-  audioContext.resume().catch(() => {});
-  const start = audioContext.currentTime;
-  const voice = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  const duration = .46;
-  voice.type = 'triangle';
-  voice.frequency.setValueAtTime(115, start);
-  voice.frequency.exponentialRampToValueAtTime(42, start + duration);
-  gain.gain.setValueAtTime(.001, start);
-  gain.gain.exponentialRampToValueAtTime(.20, start + .018);
-  gain.gain.exponentialRampToValueAtTime(.001, start + duration);
-  voice.connect(gain).connect(audioContext.destination);
-  voice.start(start);
-  voice.stop(start + duration);
-}
 
 mascot.addEventListener('click', () => {
   if (!phraseQueue.length) {
@@ -53,7 +32,6 @@ mascot.addEventListener('click', () => {
   try {
     clickSound.currentTime = 0;
     clickSound.play().catch(() => {});
-    if (roarLines.includes(previousLine)) setTimeout(playRoar, 140);
   } catch {}
   if (reducedMotion.matches) return;
   bounce?.cancel();
