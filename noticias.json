@@ -13,5 +13,15 @@
     "detalle": "Si recién llegas a El Nido, empieza por el capítulo 1. Después de leer el segundo, puedes volver a la wiki para consultar las fichas de los personajes que ya conociste.",
     "tipo": "capitulo",
     "fecha": "2026-12-06"
+  },
+  {
+    "id": "capitulo-3",
+    "titulo": "¡Ya se publicó el capítulo 3!",
+    "texto": "El capítulo 3 de El Nido ya está disponible en MANGA Plus Creators. Si terminaste el segundo, puedes continuar la historia de Arrow en el lector oficial.",
+    "detalle": "Si todavía estás poniéndote al día, lee los capítulos en orden y vuelve a la wiki después para explorar las fichas de los personajes.",
+    "destacado": true,
+    "tipo": "capitulo",
+    "fecha": "2026-12-22",
+    "enlace": "https://mangaplus-creators.jp/episodes/8m2612221035310027507377"
   }
 ]

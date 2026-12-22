@@ -169,7 +169,13 @@
   if (footer) {
     const note = document.createElement('div');
     note.className = 'news-footer-note';
-    note.innerHTML = '<p>Recarga la página de vez en cuando: hacemos cambios sin aviso.</p><details><summary>Sobre la wiki y los avisos</summary><p>MARCE creó el manga y Neliux creó la wiki. Los enlaces externos se rigen por las condiciones de sus respectivos sitios. Si activas los avisos, guardamos la suscripción de tu navegador para enviarte noticias. Puedes desactivarlos desde la campana.</p></details>';
+    note.innerHTML = '<p>Recarga la página de vez en cuando: hacemos cambios sin aviso.</p><button type="button" class="news-footer-toggle" aria-expanded="false" aria-controls="news-footer-info">Sobre la wiki y los avisos</button><p id="news-footer-info" hidden>MARCE creó el manga y Neliux creó la wiki. Los enlaces externos se rigen por las condiciones de sus respectivos sitios. Si activas los avisos, guardamos la suscripción de tu navegador para enviarte noticias. Puedes desactivarlos desde la campana.</p>';
+    const footerToggle = note.querySelector('.news-footer-toggle');
+    const footerInfo = note.querySelector('#news-footer-info');
+    footerToggle.addEventListener('click', () => {
+      footerInfo.hidden = !footerInfo.hidden;
+      footerToggle.setAttribute('aria-expanded', String(!footerInfo.hidden));
+    });
     footer.append(note);
   }
   updateToggle();
