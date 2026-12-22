@@ -129,3 +129,18 @@ body[data-ambient="nieve"] .cover {
 }
 
 .nationality-flag{width:1.65em;height:auto;vertical-align:middle;margin-inline-start:.35em;border-radius:2px;box-shadow:0 0 0 1px #80808055}
+
+/* Extend the white sky across the banner without stretching the portrait. */
+body[data-ambient="nieve"] .cover {
+  background-color:#fff;
+  background-position:center,left 15% top;
+  background-size:cover,auto 135%;
+  --christmas-cover-shade:linear-gradient(90deg,transparent 22%,#142d3266 55%,#142d32f5 90%);
+}
+@media(max-width:680px) {
+  body[data-ambient="nieve"] .cover {
+    background-position:center,center top;
+    background-size:cover,100% auto;
+    --christmas-cover-shade:linear-gradient(180deg,transparent 40%,#142d32e6 93%);
+  }
+}
