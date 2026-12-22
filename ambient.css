@@ -68,7 +68,7 @@ body.night[data-ambient] :is(article a,aside a){text-decoration:underline}
 
 /* Christmas background and evergreen garland. */
 body[data-ambient="nieve"],body.night[data-ambient="nieve"]{
-  background-image:linear-gradient(var(--christmas-veil,#edf5f0dc),var(--christmas-veil,#edf5f0dc)),url(navidad-horizontal.webp);
+  background-image:linear-gradient(var(--christmas-veil,#edf5f0dc),var(--christmas-veil,#edf5f0dc)),url(navidad-horizontal.webp?v=3e7dec8);
   background-position:center,right 4vw bottom 5vh;
   background-size:cover,min(50vw,460px) auto;
   background-repeat:no-repeat;
@@ -76,7 +76,7 @@ body[data-ambient="nieve"],body.night[data-ambient="nieve"]{
 }
 body.night[data-ambient="nieve"]{--christmas-veil:#142522e6}
 body[data-ambient="nieve"] .cover{
-  background-image:linear-gradient(90deg,#102e2aaa,#142d32e6),url(navidad-horizontal.webp);
+  background-image:linear-gradient(90deg,#102e2aaa,#142d32e6),url(navidad-horizontal.webp?v=3e7dec8);
   background-position:center,21% center;
   background-size:cover,contain;
   background-repeat:no-repeat;
@@ -119,7 +119,7 @@ body[data-ambient="nieve"] {--christmas-veil:#edf5f0ae;background-size:cover,min
 body.night[data-ambient="nieve"] {--christmas-veil:#142522b8}
 body[data-ambient="nieve"] .cover {
   --christmas-cover-shade:linear-gradient(90deg,#102e2a30,#142d32e6 77%);
-  background-image:var(--christmas-cover-shade),url(navidad-horizontal.webp);
+  background-image:var(--christmas-cover-shade),url(navidad-horizontal.webp?v=3e7dec8);
 }
 @media(max-width:680px){
   body[data-ambient="nieve"] .cover {
@@ -148,7 +148,7 @@ body[data-ambient="nieve"] .cover {
 
 /* Horizontal holiday artwork between the masthead and search. */
 body[data-ambient="nieve"] .cover {
-  background:#080a09;
+  background:linear-gradient(#7cba8b 0 38%,#000 70%);
   min-height:0;
   display:block;
 }
@@ -158,7 +158,7 @@ body[data-ambient="nieve"] .cover .wrap {
   max-width:none;
   align-items:center;
   padding:20px 0 30px;
-  background:linear-gradient(#88b98e 0 130px,#080a09 130px);
+
 }
 body[data-ambient="nieve"] .cover .tag {order:0}
 body[data-ambient="nieve"] .cover h1 {order:1;width:min(58vw,330px);margin:4px 0 16px}
@@ -166,9 +166,9 @@ body[data-ambient="nieve"] .cover .wrap::before {
   content:"";
   order:2;
   display:block;
-  width:min(100%,1060px);
+  width:min(100%,1060px,95svh);
   aspect-ratio:1600 / 1178;
-  background:url(navidad-horizontal.webp) center / contain no-repeat;
+  background:url(navidad-horizontal.webp?v=3e7dec8) center / contain no-repeat;
 }
 body[data-ambient="nieve"] .cover form {order:3;width:min(88vw,510px);margin-top:18px}
 body[data-ambient="nieve"] .cover .tag,
