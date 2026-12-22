@@ -40,3 +40,16 @@ figcaption {margin:12px auto 0;color:#e1dce7;font-size:.875rem;max-width:33ch}
   .donation-layout {padding-top:clamp(60px,18vw,115px)}
 }
 @media(prefers-reduced-motion:reduce){#message.pop{animation:none}}
+
+.donation-message {text-align:center}
+#message {min-height:2.7em;margin:0 auto 8px;display:grid;place-items:center}
+#claw-mascot {display:block;width:min(100%,192px);margin:0 auto;padding:0;background:none;border:0}
+.claw-float {display:block;animation:claw-float 3.6s ease-in-out infinite}
+.claw-sprite {display:block;position:relative;transform-origin:50% 82%}
+.claw-sprite img {display:block;width:100%;height:auto;border-radius:12px}
+.claw-eyelid {display:none;position:absolute;left:58.4%;top:23%;width:9.1%;height:12.6%;border-radius:50%;background:#030305}
+.claw-sprite.blink .claw-eyelid {display:grid;place-items:center}
+.claw-eyelid::after {content:'';width:65%;height:2px;border-radius:2px;background:#d3d5df}
+.claw-thanks {font-size:.82rem;color:#efe1eb;margin:9px 0 0}
+@keyframes claw-float {50% {transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce) {.claw-float {animation:none}}
