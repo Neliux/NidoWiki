@@ -162,7 +162,11 @@ body[data-ambient="nieve"] .cover .wrap {
   grid-template-columns:56% minmax(0,1fr);
   grid-template-rows:1fr auto 1fr;
   place-items:center;
-  background:linear-gradient(#7cba8b 0%,#b6ddbf 54%,#cddfce 85%,#000 85%);
+  background-color:#000;
+  background-image:linear-gradient(to bottom,transparent 85%,#000 93%),url(navidad-textura-cielo.webp);
+  background-size:100% 100%,auto 100%;
+  background-position:center top,left top;
+  background-repeat:no-repeat,repeat-x;
 }
 body[data-ambient="nieve"] .cover .wrap::before {
   content:"";
@@ -191,8 +195,7 @@ body[data-ambient="nieve"] .cover form {
 }
 @media(max-width:680px) {
   body[data-ambient="nieve"] .cover .wrap {
-    background-size:100% 41.23vw;
-    background-repeat:no-repeat;
+    background-size:100% 41.23vw,auto 41.23vw;
   }
   body[data-ambient="nieve"] .cover .tag {
     font-size:clamp(9px,1.8vw,11px);
