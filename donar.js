@@ -12,10 +12,12 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const lines = [...messages, ...roarLines];
 let previousLine;
 let phraseQueue = [];
+const clickSound = new Audio('claw-pop.mp3');
+clickSound.preload = 'auto';
 let audioContext;
 let bounce;
 
-function playEffect(roar) {
+function playRoar() {
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) return;
   audioContext ||= new Audio();
@@ -23,12 +25,12 @@ function playEffect(roar) {
   const start = audioContext.currentTime;
   const voice = audioContext.createOscillator();
   const gain = audioContext.createGain();
-  const duration = roar ? .46 : .13;
-  voice.type = roar ? 'triangle' : 'sine';
-  voice.frequency.setValueAtTime(roar ? 115 : 520, start);
-  voice.frequency.exponentialRampToValueAtTime(roar ? 42 : 130, start + duration);
+  const duration = .46;
+  voice.type = 'triangle';
+  voice.frequency.setValueAtTime(115, start);
+  voice.frequency.exponentialRampToValueAtTime(42, start + duration);
   gain.gain.setValueAtTime(.001, start);
-  gain.gain.exponentialRampToValueAtTime(roar ? .20 : .12, start + .018);
+  gain.gain.exponentialRampToValueAtTime(.20, start + .018);
   gain.gain.exponentialRampToValueAtTime(.001, start + duration);
   voice.connect(gain).connect(audioContext.destination);
   voice.start(start);
@@ -49,8 +51,9 @@ mascot.addEventListener('click', () => {
   previousLine = phraseQueue.shift();
   message.textContent = previousLine;
   try {
-    playEffect(false);
-    if (roarLines.includes(previousLine)) setTimeout(() => playEffect(true), 140);
+    clickSound.currentTime = 0;
+    clickSound.play().catch(() => {});
+    if (roarLines.includes(previousLine)) setTimeout(playRoar, 140);
   } catch {}
   if (reducedMotion.matches) return;
   bounce?.cancel();
