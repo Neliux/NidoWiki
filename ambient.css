@@ -146,30 +146,62 @@ body[data-ambient="nieve"] .cover {
 }
 
 
-/* Horizontal holiday artwork between the masthead and search. */
+/* Keep the illustration flush left and center the logo beside it. */
 body[data-ambient="nieve"] .cover {
-  background:linear-gradient(#7cba8b 0 38%,#000 70%);
+  background:#000;
+  box-shadow:none;
   min-height:0;
-  display:block;
 }
 body[data-ambient="nieve"] .cover::before {background:none}
 body[data-ambient="nieve"] .cover .wrap {
   width:100%;
   max-width:none;
-  align-items:center;
-  padding:20px 0 30px;
-
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:56% minmax(0,1fr);
+  grid-template-rows:1fr auto 1fr;
+  place-items:center;
+  background:linear-gradient(#7cba8b 0%,#b6ddbf 54%,#000 91%);
 }
-body[data-ambient="nieve"] .cover .tag {order:0}
-body[data-ambient="nieve"] .cover h1 {order:1;width:min(58vw,330px);margin:4px 0 16px}
 body[data-ambient="nieve"] .cover .wrap::before {
   content:"";
-  order:2;
-  display:block;
-  width:min(100%,1060px,95svh);
+  grid-area:1 / 1 / 4 / 2;
+  width:100%;
   aspect-ratio:1600 / 1178;
-  background:url(navidad-horizontal.webp?v=3e7dec8) center / contain no-repeat;
+  background:url(navidad-horizontal.webp?v=3e7dec8) left center / contain no-repeat;
 }
-body[data-ambient="nieve"] .cover form {order:3;width:min(88vw,510px);margin-top:18px}
-body[data-ambient="nieve"] .cover .tag,
-body[data-ambient="nieve"] .cover form {max-width:calc(100% - 24px)}
+body[data-ambient="nieve"] .cover .tag {
+  grid-area:1 / 2;
+  align-self:end;
+  width:94%;
+  margin-bottom:1vw;
+  text-align:center;
+}
+body[data-ambient="nieve"] .cover h1 {
+  grid-area:2 / 2;
+  width:min(90%,510px);
+  margin:0;
+}
+body[data-ambient="nieve"] .cover form {
+  grid-area:3 / 2;
+  align-self:start;
+  width:min(90%,510px);
+  margin-top:1.5vw;
+}
+@media(max-width:680px) {
+  body[data-ambient="nieve"] .cover .wrap {
+    background-size:100% 41.23vw;
+    background-repeat:no-repeat;
+  }
+  body[data-ambient="nieve"] .cover .tag {
+    font-size:clamp(9px,1.8vw,11px);
+    letter-spacing:.5px;
+    gap:5px;
+  }
+  body[data-ambient="nieve"] .cover .tag b {padding:4px 6px}
+  body[data-ambient="nieve"] .cover form {
+    grid-area:4 / 1 / 5 / 3;
+    margin:12px 0 20px;
+  }
+}
