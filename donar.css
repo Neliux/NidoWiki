@@ -66,3 +66,10 @@ figcaption {margin:12px auto 0;color:#e1dce7;font-size:.875rem;max-width:33ch}
   transform:translateX(-4px) rotate(45deg);
 }
 @media(max-width:1240px) {body {padding-bottom:calc(clamp(84px,12vw,155px) + 30px)}}
+
+/* Keep Claw to the right, near the vertical center on wide screens. */
+.claw-side {top:50%;bottom:auto;transform:translateY(-50%)}
+@media(max-width:1240px) {
+  .claw-side {top:auto;bottom:max(38px, env(safe-area-inset-bottom))}
+  body {padding-bottom:calc(clamp(84px,12vw,155px) + 55px)}
+}

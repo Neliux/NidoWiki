@@ -9,7 +9,9 @@ const message = document.querySelector('#message');
 const mascot = document.querySelector('#claw-mascot');
 const sprite = mascot.querySelector('.claw-sprite');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let position = -1;
+const lines = [...messages, ...roarLines];
+let previousLine;
+let phraseQueue = [];
 let audioContext;
 let bounce;
 
@@ -34,10 +36,22 @@ function playEffect(roar) {
 }
 
 mascot.addEventListener('click', () => {
-  const lines = [...messages, ...roarLines];
-  position = (position + 1) % lines.length;
-  message.textContent = lines[position];
-  try { playEffect(position >= messages.length); } catch {}
+  if (!phraseQueue.length) {
+    phraseQueue = [...lines];
+    for (let i = phraseQueue.length - 1; i > 0; i--) {
+      const pick = Math.floor(Math.random() * (i + 1));
+      [phraseQueue[i], phraseQueue[pick]] = [phraseQueue[pick], phraseQueue[i]];
+    }
+    if (phraseQueue[0] === previousLine) {
+      [phraseQueue[0], phraseQueue[1]] = [phraseQueue[1], phraseQueue[0]];
+    }
+  }
+  previousLine = phraseQueue.shift();
+  message.textContent = previousLine;
+  try {
+    playEffect(false);
+    if (roarLines.includes(previousLine)) setTimeout(() => playEffect(true), 140);
+  } catch {}
   if (reducedMotion.matches) return;
   bounce?.cancel();
   bounce = sprite.animate([
@@ -51,10 +65,17 @@ mascot.addEventListener('click', () => {
 function scheduleBlink() {
   setTimeout(() => {
     if (!document.hidden && !reducedMotion.matches) {
-      sprite.classList.add('blink');
-      setTimeout(() => sprite.classList.remove('blink'), 150);
+      const blink = duration => {
+        sprite.classList.add('blink');
+        setTimeout(() => sprite.classList.remove('blink'), duration);
+      };
+      if (Math.random() < .5) blink(150);
+      else {
+        blink(90);
+        setTimeout(() => blink(90), 165);
+      }
     }
     scheduleBlink();
-  }, 11000 + Math.random() * 9000);
+  }, 5000 + Math.random() * 5000);
 }
 scheduleBlink();
