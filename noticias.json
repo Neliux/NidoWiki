@@ -1,4 +1,16 @@
 [
-  {"id":"bienvenida","titulo":"¡Abrimos el noticiero de El Nido!","texto":"Aquí encontrarás los estrenos del manga y los anuncios de la wiki."},
-  {"id":"capitulo-2","titulo":"¡Ya se publicó el capítulo 2!","texto":"Continúa la historia de El Nido en MANGA Plus Creators.","destacado":true,"enlace":"https://mangaplus-creators.jp/titles/5r2611300259520027507377"}
+  {
+    "id": "bienvenida",
+    "titulo": "¡Abrimos el noticiero de El Nido!",
+    "texto": "Aquí encontrarás los estrenos del manga y los anuncios de la wiki."
+  },
+  {
+    "id": "capitulo-2",
+    "titulo": "¡Ya se publicó el capítulo 2!",
+    "texto": "El capítulo 2 de El Nido ya está disponible en MANGA Plus Creators. Si ya leíste el primer capítulo, puedes continuar la historia de Arrow desde el lector oficial.",
+    "destacado": true,
+    "enlace": "https://mangaplus-creators.jp/titles/5r2611300259520027507377",
+    "detalle": "Si recién llegas a El Nido, empieza por el capítulo 1. Después de leer el segundo, puedes volver a la wiki para consultar las fichas de los personajes que ya conociste.",
+    "tipo": "capitulo"
+  }
 ]

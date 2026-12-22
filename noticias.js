@@ -53,14 +53,28 @@
   }
   function draw() {
     list.replaceChildren();
-    for (const item of entries) {
+    for (const item of [...entries].reverse()) {
       const card = document.createElement('article');
       card.className = item.destacado ? 'news-story news-feature' : 'news-story';
       const heading = document.createElement('h3');
       heading.textContent = item.titulo;
       const body = document.createElement('p');
       body.textContent = item.texto;
-      card.append(heading, body);
+      const meta = document.createElement('div');
+      meta.className = 'news-meta';
+      meta.textContent = item.tipo === 'capitulo' ? 'Nuevo capítulo' : 'Aviso de la wiki';
+      if (item.fecha) {
+        const date = document.createElement('time');
+        date.dateTime = item.fecha;
+        date.textContent = new Intl.DateTimeFormat('es-PY', {dateStyle:'long', timeZone:'UTC'}).format(new Date(item.fecha));
+        meta.append(' · ', date);
+      }
+      card.append(meta, heading, body);
+      if (item.detalle) {
+        const detail = document.createElement('p');
+        detail.textContent = item.detalle;
+        card.append(detail);
+      }
       if (item.enlace) {
         const url = new URL(item.enlace);
         if (url.protocol === 'https:') {
@@ -68,7 +82,7 @@
           link.href = url.href;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          link.textContent = 'Leer en MANGA Plus Creators';
+          link.textContent = item.tipo === 'capitulo' ? 'Leer capítulo en MANGA Plus Creators' : 'Abrir enlace';
           card.append(link);
         }
       }
