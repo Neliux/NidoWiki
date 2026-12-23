@@ -3,6 +3,7 @@ body {
   margin:0;min-height:100svh;display:grid;align-content:center;justify-items:center;
   padding:clamp(16px,5vw,54px);background:#101622;color:#fff;
   font:16px/1.5 system-ui,sans-serif;isolation:isolate;
+  --claw-size:clamp(168px,24vw,310px);
 }
 .donation-backdrop {
   position:fixed;inset:0;z-index:-1;
@@ -36,7 +37,7 @@ figcaption {margin:12px auto 0;color:#e1dce7;font-size:.875rem;max-width:33ch}
   .donation-layout {padding-top:clamp(60px,18vw,115px)}
 }
 
-#claw-mascot {display:block;width:min(100%,192px);margin:0 auto;padding:0;background:none;border:0}
+#claw-mascot {display:block;width:100%;min-width:0;margin:0;padding:0;background:none;border:0}
 .claw-float {display:block;animation:claw-float 3.6s ease-in-out infinite}
 .claw-sprite {display:block;position:relative;transform-origin:50% 82%}
 .claw-sprite img {display:block;width:100%;height:auto;border-radius:12px}
@@ -47,15 +48,16 @@ figcaption {margin:12px auto 0;color:#e1dce7;font-size:.875rem;max-width:33ch}
 @keyframes claw-float {50% {transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce) {.claw-float {animation:none}}
 
+/* Claw gets his own space so neither the sprite nor its message covers the QR. */
 .claw-side {
-  position:fixed;z-index:2;right:max(12px, env(safe-area-inset-right));
-  bottom:max(15px, env(safe-area-inset-bottom));
-  width:clamp(84px,12vw,155px); 
+  display:grid;grid-template-columns:minmax(0,1fr) min(var(--claw-size),100%);
+  align-items:center;justify-items:end;gap:16px;
+  width:min(100%,930px);min-width:0;margin-top:24px;
 }
-#claw-mascot {width:100%}
+#claw-mascot {grid-column:2;grid-row:1}
 .claw-bubble {
-  position:absolute;right:calc(100% + 12px);bottom:35%;width:max-content;
-  max-width:min(52vw,245px);margin:0;padding:10px 13px;border-radius:16px;
+  position:relative;grid-column:1;grid-row:1;width:max-content;
+  max-width:min(100%,245px);min-width:0;margin:0;padding:10px 13px;border-radius:16px;
   background:#fff4f8;color:#311827;border:1px solid #e993ae;
   box-shadow:0 4px 18px #0005;font-weight:700;overflow-wrap:anywhere;
 }
@@ -65,11 +67,35 @@ figcaption {margin:12px auto 0;color:#e1dce7;font-size:.875rem;max-width:33ch}
   background:#fff4f8;border-top:1px solid #e993ae;border-right:1px solid #e993ae;
   transform:translateX(-4px) rotate(45deg);
 }
-@media(max-width:1240px) {body {padding-bottom:calc(clamp(84px,12vw,155px) + 30px)}}
-
-/* Keep Claw to the right, near the vertical center on wide screens. */
-.claw-side {top:50%;bottom:auto;transform:translateY(-50%)}
-@media(max-width:1240px) {
-  .claw-side {top:auto;bottom:max(38px, env(safe-area-inset-bottom))}
-  body {padding-bottom:calc(clamp(84px,12vw,155px) + 55px)}
+@media(max-width:380px) {
+  .claw-side {gap:12px}
+  .claw-bubble {padding:8px;font-size:.875rem}
+}
+@media(max-width:290px) {
+  .claw-side {grid-template-columns:minmax(0,1fr);justify-items:center}
+  #claw-mascot {grid-column:1;grid-row:2;width:min(100%,var(--claw-size))}
+  .claw-bubble::after {
+    left:50%;bottom:auto;top:100%;border-top:0;border-left:0;border-bottom:1px solid #e993ae;
+    transform:translate(-50%,-5px) rotate(45deg);
+  }
+}
+/* Wide screens reserve a separate right-hand column for the larger mascot. */
+@media(min-width:1280px) {
+  body {
+    grid-template-columns:minmax(0,930px) var(--claw-size);
+    column-gap:clamp(24px,2vw,32px);justify-content:center;align-items:center;
+  }
+  .donation-layout {grid-column:1;grid-row:1;min-width:0}
+  .claw-side {
+    grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(80px,auto) auto;justify-items:center;
+    width:100%;margin-top:0;gap:20px;
+  }
+  #claw-mascot {grid-column:1;grid-row:2}
+  .claw-bubble {align-self:end}
+  .claw-bubble::after {
+    left:50%;bottom:auto;top:100%;border-top:0;border-left:0;border-bottom:1px solid #e993ae;
+    transform:translate(-50%,-5px) rotate(45deg);
+  }
+  .credits-footer {grid-column:1;grid-row:2}
 }
