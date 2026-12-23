@@ -1,8 +1,8 @@
 const messages = [
-  'Invita pa’ la causa', 'Te amo', 'Invítame un café', 'Quiero plata', 'Tengo hambre we',
-  'Una empanadita no se niega', 'Claw pide merienda',
-  'Pague ahora o no pague', 'Dame dinero, cariño', '*Rugido de panza*',
-  'Que no falte el tereré', 'El arco no se paga solo',
+  'Invítame pa’ la causa', 'Te amo', 'Invítame un café', 'Quiero plata', 'Tengo hambre we',
+  'No le digo que no a una empanadita', 'Quiero merendar',
+  'Pague ahora o no pague', 'Dame dinero, cariño', 'Me ruge la panza',
+  'Que no me falte el tereré', 'El arco no se paga solo',
 ];
 const roarLines = ['¡GHH-RAAK!', '¡GRRRAAAH!', '¡RAAAWR!'];
 const message = document.querySelector('#message');
